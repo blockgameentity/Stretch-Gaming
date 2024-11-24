@@ -1,0 +1,61 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <OutputType>WinExe</OutputType>
+    <PublishUrl>publish\</PublishUrl>
+    <GenerateAssemblyInfo>true</GenerateAssemblyInfo>
+    <UseWindowsForms>true</UseWindowsForms>
+    <ImportWindowsDesktopTargets>true</ImportWindowsDesktopTargets>
+    <IncludeNativeLibrariesForSelfExtract>true</IncludeNativeLibrariesForSelfExtract>
+    <PublishSingleFile>true</PublishSingleFile>
+    <PublishReadyToRun>true</PublishReadyToRun>
+    <SelfContained>true</SelfContained>
+    <AssemblyVersion>10.0.0</AssemblyVersion>
+    <FileVersion>10.0.0</FileVersion>
+    <Version>10.0.0</Version>
+    <EnableWindowsTargeting>true</EnableWindowsTargeting>
+  </PropertyGroup>
+  <PropertyGroup>
+    <ApplicationIcon>BorderlessGaming_new.ico</ApplicationIcon>
+  </PropertyGroup>
+  <PropertyGroup>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="Facepunch.Steamworks">
+      <HintPath>..\SteamLibs\Facepunch.Steamworks.Win64.dll</HintPath>
+    </Reference>
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="BorderlessGaming_new.ico" />
+    <EmbeddedResource Include="Resources\master-glyph.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Remove="Properties\Resources.de.resx" />
+    <EmbeddedResource Remove="Properties\Resources.ru.resx" />
+    <EmbeddedResource Remove="Properties\Resources.zh-CN.resx" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="bebop" Version="2.7.4" />
+    <PackageReference Include="CommandLineParser" Version="2.9.1" />
+    <PackageReference Include="TaskScheduler" Version="2.10.1" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="../SteamLibs/steam_api64.dll">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      <Pack>true</Pack>
+      <PackagePath>runtimes/win-x64/native/steam_api64.dll</PackagePath>
+    </Content>
+    <Content Include="../SteamLibs/steam_appid.txt">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      <Pack>true</Pack>
+      <PackagePath>runtimes/win-x64/native/steam_appid.txt</PackagePath>
+    </Content>
+  </ItemGroup>
+  <Target Name="ZipLanguages" BeforeTargets="Build">
+    <ZipDirectory SourceDirectory="$(ProjectDir)..\Languages" DestinationFile="$(OutputPath)\Languages.zip" Overwrite="true" />
+  </Target>
+  <Target Name="ZipLanguages" BeforeTargets="Publish">
+    <ZipDirectory SourceDirectory="$(ProjectDir)..\Languages" DestinationFile="$(PublishDir)\Languages.zip" Overwrite="true" />
+  </Target>
+</Project>
